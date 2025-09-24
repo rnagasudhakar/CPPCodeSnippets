@@ -1,0 +1,47 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Build Active C++ File with clang++",
+      "type": "shell",
+      "command": "clang++",
+      "args": ["-std=c++17", "-o", "${fileBasenameNoExtension}", "${file}"],
+      "problemMatcher": [],
+      "presentation": {
+        "echo": true,
+        "reveal": "always",
+        "focus": false,
+        "panel": "shared"
+      }
+    },
+    {
+      "label": "Run with input.txt and output.txt",
+      "type": "shell",
+      "command": "./${fileBasenameNoExtension} < input.txt > output.txt",
+      "presentation": {
+        "echo": true,
+        "reveal": "always",
+        "focus": false,
+        "panel": "shared"
+      }
+    },
+    {
+      "label": "Build and Run",
+      "dependsOrder": "sequence",
+      "dependsOn": [
+        "Build Active C++ File with clang++",
+        "Run with input.txt and output.txt"
+      ],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "presentation": {
+        "echo": true,
+        "reveal": "always",
+        "focus": false,
+        "panel": "shared"
+      }
+    }
+  ]
+}
